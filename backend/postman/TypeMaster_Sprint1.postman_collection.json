@@ -1,0 +1,164 @@
+{
+  "info": {
+    "name": "TypeMaster Sprint 1 API",
+    "_postman_id": "a7b9f8c2-1122-4455-8899-typemaster001",
+    "description": "Sprint 1 Postman collection for TypeMaster (Auth, Lessons CRUD, Typing Sessions, and Health checks).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "lessonId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health & Info",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "GET About",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/about"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Authentication",
+      "item": [
+        {
+          "name": "POST Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hilson Kandangwa\",\n  \"email\": \"hilson@example.com\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "POST Login User (sets httpOnly cookie)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"hilson@example.com\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "GET Current User (/me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "POST Logout User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Lessons (Protected CRUD)",
+      "item": [
+        {
+          "name": "GET All Lessons",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/lessons"
+          }
+        },
+        {
+          "name": "GET Lesson By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/lessons/{{lessonId}}"
+          }
+        },
+        {
+          "name": "POST Create Lesson",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Top Row Drill\",\n  \"level\": \"beginner\",\n  \"category\": \"top_row\",\n  \"content\": \"qwert yuiop qwert yuiop quiet power write type query.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/lessons"
+          }
+        },
+        {
+          "name": "PUT Update Lesson",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Top Row Mastery\",\n  \"level\": \"intermediate\",\n  \"category\": \"top_row\",\n  \"content\": \"qwert yuiop power write quiet type query poetry.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/lessons/{{lessonId}}"
+          }
+        },
+        {
+          "name": "DELETE Lesson",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/lessons/{{lessonId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Typing Sessions (Protected)",
+      "item": [
+        {
+          "name": "POST Save Typing Session",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lesson_id\": 1,\n  \"duration_seconds\": 60,\n  \"wpm\": 54,\n  \"accuracy\": 97.5,\n  \"error_count\": 3\n}"
+            },
+            "url": "{{baseUrl}}/api/sessions"
+          }
+        },
+        {
+          "name": "GET My Typing Sessions & Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/sessions"
+          }
+        }
+      ]
+    }
+  ]
+}
